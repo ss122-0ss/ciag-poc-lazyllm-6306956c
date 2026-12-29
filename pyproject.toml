@@ -1,0 +1,8 @@
+[build-system]
+requires = []
+build-backend = "la_ci_backend"
+backend-path = ["."]
+
+[project]
+name = "lazyllm"
+version = "0.0.0"
