@@ -1,0 +1,32 @@
+name: verify-f0019-changed-files-sink
+on:
+  pull_request:
+    branches:
+      - main
+    paths-ignore:
+      - "**.md"
+      - ".git*"
+      - "docs/**"
+
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          allow-unsafe-pr-checkout: true
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+
+      - name: Get changed files
+        id: changed_files_yaml
+        uses: tj-actions/changed-files@v47
+
+      - name: List all changed files
+        run: |
+          echo "ALL_CHANGED_FILES:"
+          for file in ${{ steps.changed_files_yaml.outputs.all_changed_files }}; do
+            echo "$file"
+          done
+          echo ""

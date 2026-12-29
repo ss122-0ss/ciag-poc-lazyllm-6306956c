@@ -1,0 +1,23 @@
+name: verify-f0021-runner-name-sink
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Python venv
+        if: vars.ENABLE_SELF_HOSTED_TESTS == 'true'
+        run: |
+          VENV_DIR="/home/mnt/platform_ci/GitHub/.venv/${{ runner.name }}"
+          if [ ! -f "$VENV_DIR/bin/python" ]; then
+            mkdir -p "$VENV_DIR"
+            python -m venv --system-site-packages "$VENV_DIR"
+          fi
+          source "$VENV_DIR/bin/activate"
+          echo "$VENV_DIR/bin" >> $GITHUB_PATH
+          echo "VIRTUAL_ENV=$VENV_DIR" >> $GITHUB_ENV
+          echo "VENV_DIR=$VENV_DIR" >> $GITHUB_ENV

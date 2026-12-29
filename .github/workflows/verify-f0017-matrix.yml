@@ -1,0 +1,24 @@
+name: verify-f0017-matrix-sink
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  request_control_compatibility:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        urllib3: ['urllib3==1.26.20', 'urllib3>=2,<3']
+        requests: ['requests[socks]==2.32.2', 'requests[socks]>=2.32.3,<3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install request control test dependencies
+        run: >-
+          pip install . --config-settings=skbuild.wheel.cmake=false
+          '${{ matrix.urllib3 }}' '${{ matrix.requests }}' pytest 'trustme>=1.2.1'
